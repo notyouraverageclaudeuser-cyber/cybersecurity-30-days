@@ -58,7 +58,9 @@ git push
 
 ## 6. Key Takeaways
 
-1. ...
+1. Git tracks changes on my computer, and GitHub keeps a copy online that others can see.
+2. A change goes `git add` → `git commit` → `git push` before it shows up on GitHub.
+3. Short, clear commit messages make it easy to see what changed and when.
 
 ---
 
@@ -70,7 +72,7 @@ git push
 
 ## 8. Tomorrow's Plan
 
-- [ ] ...
+- [ ] Day 02 – OSI Model and TCP/IP Networking
 
 ---
 

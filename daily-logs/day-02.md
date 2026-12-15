@@ -221,22 +221,20 @@ After completing Day 2, I should be able to:
 
 ## 9. Self-Assessment
 
-> _Answers not yet recorded._
-
 1. What are the seven OSI layers?
-   - _My answer:_
+   - _My answer:_ Physical, Data Link, Network, Transport, Session, Presentation, Application (bottom to top).
 2. Which OSI layer handles IP addressing?
-   - _My answer:_
+   - _My answer:_ Layer 3, the Network layer.
 3. What is the difference between TCP and UDP?
-   - _My answer:_
+   - _My answer:_ TCP sets up a connection and makes sure data arrives complete and in order; UDP just sends it fast without checking.
 4. What is the difference between an IP address and a MAC address?
-   - _My answer:_
+   - _My answer:_ An IP address is a logical address that can change between networks; a MAC address is the network card's fixed hardware address, used only on the local network.
 5. What does DNS do?
-   - _My answer:_
+   - _My answer:_ It turns names like google.com into IP addresses that computers can connect to.
 6. Which port does HTTPS use?
-   - _My answer:_
+   - _My answer:_ Port 443.
 7. What does `netstat -ano` show?
-   - _My answer:_
+   - _My answer:_ All active connections and listening ports, with the PID of the process using each one.
 
 ---
 
