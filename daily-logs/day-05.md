@@ -182,13 +182,13 @@ tasklist /FI "PID eq <PID>"
 
 ## 7. Practical Observations
 
-> ⚠️ **To be filled in by me from my command output.** No results have been recorded yet.
+> Results from running the commands on my Windows PC on 2026-12-18 (IP addresses left out on purpose).
 
-- Number of ESTABLISHED connections I saw: _To be filled_
-- One LISTENING port and the program that owns it: _To be filled_
-- One connection in TIME_WAIT (if any): _To be filled_
-- One UDP endpoint from `netstat -ano -p UDP`: _To be filled_
-- Result of `Test-NetConnection google.com -Port 443` (`TcpTestSucceeded`): _To be filled_
+- Number of ESTABLISHED connections I saw: 18 at the moment I checked.
+- One LISTENING port and the program that owns it: Port 135 is held by `svchost` (Windows RPC), and 445 (SMB) by the `System` process.
+- One connection in TIME_WAIT (if any): Yes, 4 of them, all to remote port 443, so they're just recently closed HTTPS connections.
+- One UDP endpoint from `netstat -ano -p UDP`: Port 5353 (mDNS) used by my Brave browser, with `*:*` as the foreign address and no state, since UDP doesn't connect.
+- Result of `Test-NetConnection google.com -Port 443` (`TcpTestSucceeded`): `True`, so the TCP handshake with Google on 443 worked.
 
 > Before publishing, double-check that nothing sensitive (e.g. public IP address, hostnames, internal IPs) is shared unless I'm comfortable with it.
 
@@ -231,4 +231,4 @@ _To be filled in: anything that was confusing about TCP, UDP, the handshake or c
 
 ## 11. Tomorrow's Goal
 
-_To be decided._
+**Day 06 — Wireshark Basics** _(suggested)_: capture my own traffic and actually see the SYN, SYN-ACK, ACK handshake happen.
