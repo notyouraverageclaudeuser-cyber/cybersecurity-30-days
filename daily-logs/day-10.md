@@ -232,15 +232,15 @@ Also open **Task Manager** (`Ctrl+Shift+Esc`) → **Details** and **Startup apps
 
 ## 11. Practical Observations
 
-> ⚠️ **To be filled in by me after practising.** No results have been recorded yet.
+> Results from running the commands on my Windows PC on 2026-12-23 (account and computer names left out on purpose).
 
-- My account and whether it's in the Administrators group: _To be filled_
-- Number of local user accounts (and which are disabled): _To be filled_
-- Process using the most CPU: _To be filled_
-- Parent process of `svchost.exe` (should be `services.exe`): _To be filled_
-- Number of running services: _To be filled_
-- Status of the `WinDefend` service: _To be filled_
-- One program in my HKCU Run key or Startup apps: _To be filled_
+- My account and whether it's in the Administrators group: Yes, my everyday account is a local admin, and the Administrators group has 2 members in total.
+- Number of local user accounts (and which are disabled): 6 accounts. The built-in Administrator, Guest, DefaultAccount and WDAGUtilityAccount are all disabled; only my account and a `postgres` account (created by PostgreSQL) are enabled.
+- Process using the most CPU: `System` (PID 4), followed by my Brave browser and `MsMpEng` (Microsoft Defender's scanner).
+- Parent process of `svchost.exe` (should be `services.exe`): `services.exe`, for all 40 copies, and every one runs from `C:\Windows\System32`, so they all look legit. There's only 1 `lsass.exe`, which is normal too.
+- Number of running services: 96.
+- Status of the `WinDefend` service: Running, with start type Automatic, so Defender is on.
+- One program in my HKCU Run key or Startup apps: Discord. There are 10 entries in total, including Google Drive and NVIDIA Broadcast.
 
 > Remove usernames or computer names I don't want public before writing them here.
 
