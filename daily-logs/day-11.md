@@ -123,7 +123,7 @@ Event 4625 also has a **Sub Status** code that gives the reason for the failure:
 
 Windows doesn't record everything by default. The **audit policy** decides which Security events get written.
 
-- **4688** (process creation) is normally **off** by default. Recording the full command line needs a second setting.
+- **4688** (process creation) is normally **off** by default. Recording the full command line needs a second setting. A few 4688 events for early startup processes can still appear at each boot.
 - **4698** (scheduled task created) also needs its audit setting turned on.
 - Logs have a **maximum size**. When a log is full, the oldest events are overwritten.
 
@@ -222,7 +222,7 @@ auditpol /get /category:*
 
 **Make a failed logon on purpose (on my own PC only):**
 
-1. Run `runas /user:fakeuser cmd` and type any made-up password. It should fail, because `fakeuser` doesn't exist.
+1. Run `runas /user:fakeuser cmd` and type any made-up password. It should fail, because `fakeuser` doesn't exist. If `runas` says the service can't be started, use `net use \\localhost\IPC$ made-up-password /user:fakeuser` instead.
 2. Look for the new event:
 
 ```powershell
@@ -235,15 +235,15 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 1 | Form
 
 ## 10. Practical Observations
 
-> ⚠️ **To be filled in by me after practising.** No results have been recorded yet.
+> Results from running the checks on my Windows PC on 2026-12-24 (names, SIDs and IP addresses left out on purpose).
 
-- Number of events in my Security log: _To be filled_
-- Most common logon type in the last 24 hours: _To be filled_
-- Number of failed logons (4625) in the last 7 days: _To be filled_
-- Sub Status code from my `fakeuser` test: _To be filled_
-- Newest service installed (7045): _To be filled_
-- Has my Security log ever been cleared (1102)? _To be filled_
-- Is process creation auditing (4688) turned on? _To be filled_
+- Number of events in my Security log: 32,327, going back to 12 December. The log's maximum size is 20 MB.
+- Most common logon type in the last 24 hours: Type 5 (service) with 228 logons, compared with only 10 of type 2 (interactive).
+- Number of failed logons (4625) in the last 7 days: 7 before the test. Six were a wrong password for a real account and one was for a disabled account, and all came from this PC.
+- Sub Status code from my `fakeuser` test: `0xC0000064` (the username doesn't exist), logon type 3. `runas` couldn't be used because the Secondary Logon service is disabled on this PC, so the test used `net use` instead.
+- Newest service installed (7045): `EasyAntiCheat_EOSSys`, a game anti-cheat driver in `Program Files (x86)`, installed the same day.
+- Has my Security log ever been cleared (1102)? No 1102 events in the current log, which only goes back to 12 December.
+- Is process creation auditing (4688) turned on? No, it's set to "No Auditing". The recent 4688 events I checked were all startup processes like `smss.exe` and `csrss.exe`.
 
 > Remove usernames, computer names, SIDs and IP addresses before writing results here, and don't upload `.evtx` files to this repo.
 
@@ -261,8 +261,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 1 | Form
    - _My answer:_ 7045 in the System log.
 5. Why is Event ID 1102 a big deal?
    - _My answer:_ It means the Security log was cleared, which attackers do to hide what they did.
-6. Why might there be no 4688 events on a PC?
-   - _My answer:_ Process creation auditing is normally off, so Windows never recorded them.
+6. Why might there be few or no 4688 events on a PC?
+   - _My answer:_ Process creation auditing is normally off, so Windows only records a few at startup.
 7. How are brute force and password spraying different in the logs?
    - _My answer:_ Brute force is lots of failures on one account; spraying is a few failures on lots of accounts.
 8. Why do companies send logs to a SIEM?
