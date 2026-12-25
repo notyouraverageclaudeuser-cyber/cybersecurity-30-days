@@ -202,12 +202,12 @@ Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 3 HotFix
 
 ## 10. Practical Observations
 
-> ⚠️ **To be filled in by me after practising.** No results have been recorded yet.
+> Command results are from my Windows PC on 2026-12-25. The remaining fields are still to be filled in by me.
 
 - How many of the 5 incidents I sorted correctly: _To be filled_
-- Did the SHA-256 hash change after adding one character? _To be filled_
-- Is real-time protection turned on? _To be filled_
-- Which firewall profiles are enabled: _To be filled_
+- Did the SHA-256 hash change after adding one character? Yes, completely. It went from `FE3F5A2D...` to `B8331E9F...` just by adding `!`.
+- Is real-time protection turned on? Yes, Microsoft Defender's real-time protection is on.
+- Which firewall profiles are enabled: All three: Domain, Private and Public.
 - An account where I use MFA (type of service only): _To be filled_
 - One place I could apply least privilege: _To be filled_
 
